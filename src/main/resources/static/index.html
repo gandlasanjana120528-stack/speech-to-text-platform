@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local Speech Search</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#102a33;--muted:#5b7079;--teal:#0f766e;--line:#dde7e9;--bg:#f3f7f7;--r:14px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:500 15px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;min-height:100vh}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{width:250px;flex:none;background:linear-gradient(170deg,#0b2f36,#0f4c4a);padding:28px 18px;position:sticky;top:0;height:100vh}
+.brand{color:#fff;font-weight:800;font-size:20px;margin:0 10px 30px}.brand small{display:block;font-size:12px;font-weight:500;color:#9fd0ca}
+nav a{display:flex;gap:12px;align-items:center;color:#c5e2df;text-decoration:none;padding:11px 12px;border-radius:10px;margin:4px 0;transition:.2s}
+nav a:hover{background:#ffffff17}nav a.on{background:#fff;color:var(--teal);font-weight:700}
+.wrap{flex:1;min-width:0;display:flex;flex-direction:column}
+main{width:100%;max-width:980px;margin:auto;padding:36px 28px;flex:1}
+h2{font-size:30px;font-weight:800;margin:0;letter-spacing:-.5px}h3{margin:24px 0 10px}#sub{color:var(--muted);margin:4px 0 24px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:16px}
+.card,.drop{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:0 0 14px;box-shadow:0 2px 10px #102a330a;overflow-wrap:anywhere}
+.item{transition:.2s;animation:in .3s}.item:hover{transform:translateY(-2px);box-shadow:0 10px 24px #102a3317;border-color:#9fd0ca}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row b{flex:1;min-width:150px;font-size:16px}small{color:var(--muted)}
+.badge{font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px;background:#fff3d6;color:#8a5a00}.COMPLETED{background:#dcf5e8;color:#11663b}.FAILED{background:#fde5e2;color:#a3241a}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.stat{display:flex;gap:16px;align-items:center}.stat strong{display:block;font-size:30px;line-height:1.2}
+.ico{padding:12px;border-radius:12px;background:#e0f2f0;color:var(--teal);width:46px;height:46px}
+button{font:700 14px inherit;font-family:inherit;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;transition:.2s}
+button:hover{background:#0b5f59;transform:translateY(-1px)}button:disabled{opacity:.6;cursor:wait;transform:none}
+:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+.drop{display:block;text-align:center;border:2px dashed #9fc9c5;padding:36px 20px;cursor:pointer;transition:.2s}.drop:hover,.drop.over{background:#eaf7f5;border-color:var(--teal)}
+.drop input{position:absolute;opacity:0;width:1px}.drop:focus-within{border-color:var(--teal)}
+.wave{display:flex;gap:5px;justify-content:center;align-items:center;height:44px}.wave i{width:5px;border-radius:5px;background:var(--teal);height:35%}
+.wave i:nth-child(2n){height:70%}.wave i:nth-child(3n){height:100%}.busy .wave i{animation:w .8s ease-in-out infinite alternate}.busy .wave i:nth-child(2n){animation-delay:.3s}
+#status{min-height:24px;text-align:center}
+#sf{display:flex;gap:10px;margin-bottom:20px}#q{flex:1;min-width:0;font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:10px}
+mark{background:#ffe39a;border-radius:4px;padding:0 3px}.text{white-space:pre-wrap}
+.empty{text-align:center;color:var(--muted);padding:40px}.spin{width:34px;height:34px;margin:40px auto;border:4px solid var(--line);border-top-color:var(--teal);border-radius:50%;animation:s .8s linear infinite}
+@keyframes w{to{transform:scaleY(.3)}}@keyframes s{to{transform:rotate(1turn)}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:760px){body{display:block}nav{width:auto;height:auto;padding:12px;display:flex;justify-content:space-around;z-index:2}.brand{display:none}nav a{flex-direction:column;gap:2px;font-size:12px;padding:7px 10px}main{padding:24px 16px}h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav aria-label="Main">
+<div class="brand">Speech Search<small>Local transcription and search</small></div>
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Dashboard</a>
+<a href="#upload"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload</a>
+<a href="#history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a>
+<a href="#search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</a>
+</nav>
+<div class="wrap"><main><h2 id="title"></h2><p id="sub"></p>
+<section id="upload" hidden>
+<label class="drop" id="drop"><input type="file" id="file" accept=".mp3,.wav,.m4a,.flac,.ogg"><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>Drop an audio file here or click to browse</b><br><small>MP3, WAV, M4A, FLAC or OGG, up to 100 MB</small></label>
+<p id="status" role="status"></p><div style="text-align:center;margin-bottom:20px"><button id="send">Upload and transcribe</button></div></section>
+<section id="search" hidden><form id="sf"><input id="q" aria-label="Search transcripts" placeholder='Search a word or "exact phrase"' required><button>Search</button></form></section>
+<div id="out" aria-live="polite"></div></main>
+<footer>Local Speech-to-Text Processing and Intelligent Transcript Search Platform</footer></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+async function api(url,opt){const r=await fetch(url,opt),d=await r.json();if(!r.ok)throw Error(d.message||d.error);return d}
+const badge=s=>`<span class="badge ${s}">${s[0]+s.slice(1).toLowerCase()}</span>`;
+const card=t=>`<div class="card item"><div class="row"><b>${esc(t.fileName)}</b>${badge(t.transcriptionStatus)}</div><small>${esc(new Date(t.uploadDate).toLocaleString())}</small><p>${esc((t.transcriptText||t.errorMessage||'Transcription is in progress.').slice(0,160))}</p><button onclick="view(${t.id})">View full transcript</button></div>`;
+const empty=m=>`<div class="card empty">${m}</div>`;
+const list=a=>a.map(card).join('')||empty('No recordings yet. <a href="#upload">Upload your first one</a>.');
+const full=t=>`<div class="card"><div class="row"><b>${esc(t.fileName)}</b>${badge(t.transcriptionStatus)}</div>${t.duration?`<small>${Math.round(t.duration)} seconds</small>`:''}<p class="text">${esc(t.transcriptText||t.errorMessage||'Transcription is in progress.')}</p></div>`;
+const show=h=>$('out').innerHTML=h;
+const fail=e=>show(`<div class="card"><span class="badge FAILED">Something went wrong</span><p>${esc(e.message)}</p></div>`);
+let seq=0,timer; // seq ignores late replies after you change page
+async function view(id){const n=++seq;clearTimeout(timer);try{const t=await api('/api/transcripts/'+id);if(n!=seq)return;show(full(t));scrollTo(0,0);if(t.transcriptionStatus=='PROCESSING')timer=setTimeout(()=>view(id),5000)}catch(e){if(n==seq)fail(e)}}
+const pages={home:['Dashboard','Your recordings at a glance'],upload:['Upload audio','Turn speech into searchable text'],history:['Transcript history','Every recording you have uploaded'],search:['Search transcripts','Best matches appear first, ranked by BM25']};
+async function route(quiet){
+  const p=pages[location.hash.slice(1)]?location.hash.slice(1):'home',n=++seq;clearTimeout(timer);
+  [$('title').textContent,$('sub').textContent]=pages[p];
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+p));
+  $('upload').hidden=p!='upload';$('search').hidden=p!='search';
+  if(p!='home'&&p!='history')return show('');
+  if(quiet!==true)show('<div class="spin"></div>');
+  try{
+    const d=await api(p=='home'?'/api/dashboard/stats':'/api/transcripts');if(n!=seq)return;
+    const stat=(label,v,path)=>`<div class="card stat"><svg class="ico" viewBox="0 0 24 24"><path d="${path}"/></svg><div><strong>${v}</strong><small>${label}</small></div></div>`;
+    const items=p=='home'?d.recent:d;
+    show(p=='home'?`<div class="stats">${stat('Total recordings',d.recordings,'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z')}${stat('Transcripts generated',d.transcripts,'M6 3h9l4 4v14H6zM9 12h7M9 16h7')}</div><h3>Recent recordings</h3>`+list(items):list(items));
+    if(items.some(t=>t.transcriptionStatus=='PROCESSING'))timer=setTimeout(()=>route(true),5000);
+  }catch(e){if(n==seq)fail(e)}
+}
+const picked=()=>$('status').textContent='Selected: '+($('file').files[0]?.name||'none');
+$('file').onchange=picked;
+const drop=$('drop');
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');if(!$('send').disabled){$('file').files=e.dataTransfer.files;picked()}};
+$('send').onclick=async()=>{
+  const f=$('file').files[0];if(!f)return $('status').textContent='Choose an audio file first.';
+  const body=new FormData();body.append('file',f);$('send').disabled=true;$('upload').classList.add('busy');
+  $('status').textContent='Transcribing '+f.name+'… the first run also downloads the model.';
+  try{const t=await api('/api/audio/upload',{method:'POST',body});$('status').textContent=t.transcriptionStatus=='COMPLETED'?'Transcription successful':'Transcription failed';if(location.hash=='#upload')show(full(t))}
+  catch(e){$('status').textContent='Upload failed: '+e.message}
+  $('send').disabled=false;$('upload').classList.remove('busy');
+};
+$('sf').onsubmit=async e=>{e.preventDefault();const q=$('q').value,n=++seq;show('<div class="spin"></div>');
+  try{const r=await api('/api/search?q='+encodeURIComponent(q));if(n!=seq)return;
+  show(r.length?`<p><small>${r.length} result${r.length>1?'s':''} for “${esc(q)}”</small></p>`+r.map(x=>`<div class="card item"><div class="row"><b>${esc(x.fileName)}</b><span class="badge COMPLETED">BM25 score ${x.score.toFixed(3)}</span></div><p>${x.snippet}</p><button onclick="view(${x.id})">View full transcript</button></div>`).join(''):empty('No matches. Try a different word.'))}catch(e){if(n==seq)fail(e)}};
+onhashchange=route;route();
+</script></body></html>

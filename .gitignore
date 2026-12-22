@@ -1,0 +1,11 @@
+
+target/
+uploads/
+data/
+index/
+*.mv.db
+*.trace.db
+__pycache__/
+.env
+.idea/
+.vscode/
