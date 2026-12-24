@@ -29,6 +29,7 @@ public class LuceneIndexService implements ApplicationRunner {
   public synchronized void index(Transcript t) throws Exception {
     Document d=new Document();
     d.add(new StringField("id",t.id.toString(),Field.Store.YES));
+    d.add(new StringField("owner",String.valueOf(t.ownerId),Field.Store.NO));
     d.add(new TextField("fileName",t.fileName,Field.Store.YES));
     d.add(new TextField("text",t.transcriptText,Field.Store.YES));
     writer.updateDocument(new Term("id",t.id.toString()),d); // replaces, so no duplicates

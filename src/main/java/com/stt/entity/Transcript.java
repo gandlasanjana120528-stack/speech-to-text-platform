@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 public class Transcript {
   @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id;
   public String fileName;
+  @JsonIgnore public Long ownerId;
   @JsonIgnore public String audioFilePath;
   @Column(length=1000000) public String transcriptText;
   public LocalDateTime uploadDate;

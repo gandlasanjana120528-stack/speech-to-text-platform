@@ -11,7 +11,7 @@ import java.util.*;
 public class TranscriptSearchService {
   private final LuceneIndexService index;
   public TranscriptSearchService(LuceneIndexService index){this.index=index;}
-  public List<SearchResultDTO> search(String q) throws Exception {
+  public List<SearchResultDTO> search(String q,Long owner) throws Exception {
     q=q.trim();
     if(q.isEmpty()||q.length()>200) throw new IllegalArgumentException("Enter 1 to 200 characters");
     boolean phrase=q.length()>2&&q.startsWith("\"")&&q.endsWith("\"");
@@ -22,7 +22,8 @@ public class TranscriptSearchService {
       searcher.setSimilarity(new BM25Similarity(1.2f,0.75f));
       Highlighter h=new Highlighter(new SimpleHTMLFormatter("<mark>","</mark>"),new SimpleHTMLEncoder(),new QueryScorer(query));
       List<SearchResultDTO> results=new ArrayList<>();
-      for(ScoreDoc hit:searcher.search(query,10).scoreDocs){ // already sorted by score
+      for(ScoreDoc hit:searcher.search(new BooleanQuery.Builder().add(query,BooleanClause.Occur.MUST)
+          .add(new TermQuery(new org.apache.lucene.index.Term("owner",owner.toString())),BooleanClause.Occur.FILTER).build(),10).scoreDocs){ // already sorted by score
         var d=searcher.storedFields().document(hit.doc);
         String snippet=h.getBestFragment(index.analyzer(),"text",d.get("text"));
         results.add(new SearchResultDTO(Long.valueOf(d.get("id")),d.get("fileName"),snippet==null?"":snippet,hit.score));

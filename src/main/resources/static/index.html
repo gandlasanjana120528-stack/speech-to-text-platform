@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local Speech Search</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EchoFind</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#102a33;--muted:#5b7079;--teal:#0f766e;--line:#dde7e9;--bg:#f3f7f7;--r:14px}
@@ -33,13 +33,31 @@ mark{background:#ffe39a;border-radius:4px;padding:0 3px}.text{white-space:pre-wr
 @keyframes w{to{transform:scaleY(.3)}}@keyframes s{to{transform:rotate(1turn)}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media(max-width:760px){body{display:block}nav{width:auto;height:auto;padding:12px;display:flex;justify-content:space-around;z-index:2}.brand{display:none}nav a{flex-direction:column;gap:2px;font-size:12px;padding:7px 10px}main{padding:24px 16px}h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#auth{position:fixed;inset:0;z-index:5;background:linear-gradient(170deg,#0b2f36,#0f766e);display:grid;place-items:center;padding:16px}
+#auth form{width:100%;max-width:360px}#auth input{display:block;width:100%;font:inherit;padding:11px 14px;margin:0 0 12px;border:1px solid var(--line);border-radius:10px}#auth button{width:100%;margin-top:6px}
+#auth .alt{background:none;color:var(--teal)}#msg{color:#a3241a}#out{ }.dl{display:inline-block;margin:0 14px 0 0;color:var(--teal);font-weight:700}
+.page{position:fixed;inset:0;z-index:4;overflow:auto;background:linear-gradient(170deg,#0b2f36,#0f766e);color:#fff;text-align:center;padding:24px}
+.page>div{max-width:820px;margin:6vh auto}.page h1{font-size:clamp(34px,7vw,60px);line-height:1.15;margin:10px 0}.page p{color:#cdebe7}
+.page button{background:#fff;color:var(--teal);margin:8px}.page button.ghost{background:none;color:#fff;border:2px solid #9fd0ca}
+.page .stats{margin-top:40px;text-align:left}.page .card{color:var(--ink)}.page .card p{color:var(--muted);margin:0}.page .wave i{background:#9fd0ca}#back{position:absolute;top:16px;left:16px;width:auto}
+.art{display:block;width:100%;max-width:480px;height:auto;margin:20px auto;animation:in .8s}.page>div{margin-top:3vh}
 </style></head><body>
+<div class="page" id="land" hidden><div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>EchoFind</h1><svg class="art" viewBox="0 0 420 180" role="img" aria-label="Sound waves turning into a searchable document"><g stroke="#9fd0ca" stroke-width="8"><path d="M20 80v20M42 60v60M64 35v110M86 65v50M108 50v80M130 78v24"/></g><path d="M155 90h45m-12-12 12 12-12 12" stroke="#f2b84b" stroke-width="5"/><rect x="225" y="15" width="120" height="150" rx="12" fill="#fff" stroke="none"/><path d="M245 45h80M245 70h60M245 95h80M245 120h50" stroke="#9fc9c5" stroke-width="7"/><circle cx="345" cy="122" r="30" fill="#f2b84b" stroke="#fff" stroke-width="6"/><path d="M366 145l24 24" stroke="#f2b84b" stroke-width="12"/></svg>
+<p>Turn your recordings into text, then find the exact moment you are looking for by searching the words.</p>
+<button data-go="register">Get started</button><button class="ghost" data-go="login">Log in</button>
+<div class="stats"><div class="card"><b>Upload</b><p>Add lectures, meetings or voice notes.</p></div><div class="card"><b>Transcribe</b><p>Speech becomes text on your own computer.</p></div><div class="card"><b>Search</b><p>The best matches appear first.</p></div></div></div></div>
+<div class="page" id="bye" hidden><div><svg class="art" viewBox="0 0 420 180" role="img" aria-label="Sound waves turning into a searchable document"><g stroke="#9fd0ca" stroke-width="8"><path d="M20 80v20M42 60v60M64 35v110M86 65v50M108 50v80M130 78v24"/></g><path d="M155 90h45m-12-12 12 12-12 12" stroke="#f2b84b" stroke-width="5"/><rect x="225" y="15" width="120" height="150" rx="12" fill="#fff" stroke="none"/><path d="M245 45h80M245 70h60M245 95h80M245 120h50" stroke="#9fc9c5" stroke-width="7"/><circle cx="345" cy="122" r="30" fill="#f2b84b" stroke="#fff" stroke-width="6"/><path d="M366 145l24 24" stroke="#f2b84b" stroke-width="12"/></svg><h1>Thank you!</h1><p>You have logged out of EchoFind. Your recordings are saved for your next visit.</p>
+<button data-go="login">Log in again</button><button class="ghost" data-go="land">Back to home</button></div></div>
+<div id="auth" hidden><button type="button" id="back">← Home</button><form class="card" id="af"><h2 id="at">Log in</h2><p id="msg" role="alert"></p>
+<input id="un" placeholder="Username" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+<button id="go">Log in</button><button type="button" class="alt" id="swap">New here? Create an account</button></form></div>
 <nav aria-label="Main">
-<div class="brand">Speech Search<small>Local transcription and search</small></div>
+<div class="brand">EchoFind<small>Find anything you have said</small></div>
 <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Dashboard</a>
 <a href="#upload"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload</a>
 <a href="#history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a>
 <a href="#search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</a>
+<a href="#" id="logout"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Log out</a>
 </nav>
 <div class="wrap"><main><h2 id="title"></h2><p id="sub"></p>
 <section id="upload" hidden>
@@ -47,16 +65,22 @@ mark{background:#ffe39a;border-radius:4px;padding:0 3px}.text{white-space:pre-wr
 <p id="status" role="status"></p><div style="text-align:center;margin-bottom:20px"><button id="send">Upload and transcribe</button></div></section>
 <section id="search" hidden><form id="sf"><input id="q" aria-label="Search transcripts" placeholder='Search a word or "exact phrase"' required><button>Search</button></form></section>
 <div id="out" aria-live="polite"></div></main>
-<footer>Local Speech-to-Text Processing and Intelligent Transcript Search Platform</footer></div>
+<footer>EchoFind: Local Speech-to-Text Processing and Intelligent Transcript Search Platform</footer></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-async function api(url,opt){const r=await fetch(url,opt),d=await r.json();if(!r.ok)throw Error(d.message||d.error);return d}
+async function api(url,opt){
+  let r;try{r=await fetch(url,opt)}catch(e){throw Error('Cannot reach the server. Keep "mvn spring-boot:run" running, then open http://localhost:8080')}
+  const d=await r.json().catch(()=>({}));
+  if(r.status==401){mode(false);screen('auth');$('msg').textContent='Please log in again.'}
+  if(!r.ok)throw Error(d.message||`Request ${url} failed (${r.status} ${d.error||''}). ${r.status==404?'Stop the app and run: mvn clean spring-boot:run':'Check the terminal for the error.'}`);
+  return d}
 const badge=s=>`<span class="badge ${s}">${s[0]+s.slice(1).toLowerCase()}</span>`;
 const card=t=>`<div class="card item"><div class="row"><b>${esc(t.fileName)}</b>${badge(t.transcriptionStatus)}</div><small>${esc(new Date(t.uploadDate).toLocaleString())}</small><p>${esc((t.transcriptText||t.errorMessage||'Transcription is in progress.').slice(0,160))}</p><button onclick="view(${t.id})">View full transcript</button></div>`;
 const empty=m=>`<div class="card empty">${m}</div>`;
 const list=a=>a.map(card).join('')||empty('No recordings yet. <a href="#upload">Upload your first one</a>.');
-const full=t=>`<div class="card"><div class="row"><b>${esc(t.fileName)}</b>${badge(t.transcriptionStatus)}</div>${t.duration?`<small>${Math.round(t.duration)} seconds</small>`:''}<p class="text">${esc(t.transcriptText||t.errorMessage||'Transcription is in progress.')}</p></div>`;
+const links=t=>`<a class="dl" href="/api/transcripts/${t.id}/audio">Download audio</a>`+(t.transcriptionStatus=='COMPLETED'?`<a class="dl" href="/api/transcripts/${t.id}/download">Download transcript</a>`:'');
+const full=t=>`<div class="card"><div class="row"><b>${esc(t.fileName)}</b>${badge(t.transcriptionStatus)}</div>${t.duration?`<small>${Math.round(t.duration)} seconds</small>`:''}<p class="text">${esc(t.transcriptText||t.errorMessage||'Transcription is in progress.')}</p>${links(t)}</div>`;
 const show=h=>$('out').innerHTML=h;
 const fail=e=>show(`<div class="card"><span class="badge FAILED">Something went wrong</span><p>${esc(e.message)}</p></div>`);
 let seq=0,timer; // seq ignores late replies after you change page
@@ -94,5 +118,16 @@ $('send').onclick=async()=>{
 $('sf').onsubmit=async e=>{e.preventDefault();const q=$('q').value,n=++seq;show('<div class="spin"></div>');
   try{const r=await api('/api/search?q='+encodeURIComponent(q));if(n!=seq)return;
   show(r.length?`<p><small>${r.length} result${r.length>1?'s':''} for “${esc(q)}”</small></p>`+r.map(x=>`<div class="card item"><div class="row"><b>${esc(x.fileName)}</b><span class="badge COMPLETED">BM25 score ${x.score.toFixed(3)}</span></div><p>${x.snippet}</p><button onclick="view(${x.id})">View full transcript</button></div>`).join(''):empty('No matches. Try a different word.'))}catch(e){if(n==seq)fail(e)}};
-onhashchange=route;route();
+let signup=false;
+const mode=r=>{signup=r;$('at').textContent=$('go').textContent=signup?'Register':'Log in';$('swap').textContent=signup?'Have an account? Log in':'New here? Create an account';$('msg').textContent=''};
+$('swap').onclick=()=>mode(!signup);
+const screen=n=>['land','bye','auth'].forEach(i=>$(i).hidden=i!=n);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;history.replaceState(null,'','/');if(g=='land')return screen('land');mode(g=='register');screen('auth')});
+$('back').onclick=()=>screen('land');
+$('af').onsubmit=async e=>{e.preventDefault();
+  try{await api('/api/auth/'+(signup?'register':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('un').value,password:$('pw').value})});$('pw').value='';$('auth').hidden=true;location.hash='#home';route()}
+  catch(x){$('msg').textContent=x.message}};
+$('logout').onclick=async e=>{e.preventDefault();await fetch('/api/auth/logout',{method:'POST'});location.href='/?bye'};
+onhashchange=route;
+api('/api/auth/me').then(u=>u.username?route():screen(location.search=='?bye'?'bye':'land')).catch(fail);
 </script></body></html>

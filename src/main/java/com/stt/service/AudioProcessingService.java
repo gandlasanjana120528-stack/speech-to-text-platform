@@ -11,10 +11,10 @@ public class AudioProcessingService {
   private final AudioStorage storage; private final SpeechRecognizer speech;
   private final TranscriptService transcripts; private final LuceneIndexService index;
   public AudioProcessingService(AudioStorage a,SpeechRecognizer s,TranscriptService t,LuceneIndexService i){storage=a;speech=s;transcripts=t;index=i;}
-  public Transcript process(MultipartFile file) throws Exception {
+  public Transcript process(MultipartFile file,Long owner) throws Exception {
     Path path=storage.save(file);
     Transcript t=new Transcript();
-    t.fileName=file.getOriginalFilename(); t.audioFilePath=path.toString();
+    t.ownerId=owner; t.fileName=file.getOriginalFilename(); t.audioFilePath=path.toString();
     t.uploadDate=LocalDateTime.now(); t.transcriptionStatus="PROCESSING";
     t=transcripts.save(t);
     try {

@@ -8,5 +8,5 @@ public class AudioController {
   private final AudioProcessingService service;
   public AudioController(AudioProcessingService s){service=s;}
   @PostMapping("/api/audio/upload")
-  public Transcript upload(@RequestParam("file") MultipartFile file) throws Exception { return service.process(file); }
+  public Transcript upload(@RequestParam("file") MultipartFile file,@SessionAttribute("uid") Long uid) throws Exception { return service.process(file,uid); }
 }
